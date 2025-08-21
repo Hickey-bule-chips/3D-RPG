@@ -1,0 +1,53 @@
+using RPG.Saving;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace RPG.Core
+{
+    public class Health : MonoBehaviour,ISaveable
+    {
+        [SerializeField] float healthPoints = 100f;
+
+        bool isDead = false;
+
+        public bool IsDead()
+        {
+            return isDead;
+        }
+
+        public void TakeDamage(float damage)
+        {
+            healthPoints = Mathf.Max(healthPoints - damage, 0);
+            //当生命值等于0时
+            if (healthPoints==0)
+            {
+                Die();
+            }
+        }
+        /// <summary>
+        /// 获取animator组件通过setTrigger触发死亡动画
+        /// </summary>
+        private void Die()
+        {
+            if (isDead) return;
+            isDead = true;
+            GetComponent<Animator>().SetTrigger("die");
+            GetComponent<ActionScheduler>().CancelCurrentAction();
+        }
+        public object CaptureState()
+        {
+            return healthPoints;
+        }
+        public void RestoreState(object state)
+        {
+            healthPoints = (float)state;
+            //当生命值等于0时
+            if (healthPoints <= 0)
+            {
+                Die();
+            }
+        }
+    }
+
+}
