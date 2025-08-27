@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5173895011870855831
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 238653110797861351, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Name
+      value: Arrow Projectile Red
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime0
+      value: 42919
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime2
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.r
+      value: 0.9245283
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.a
+      value: 0.5529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 850062542384792305, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.m_ColorSpace
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834866948652704715, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime0
+      value: 37522
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834866948652704715, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834866948652704715, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834866948652704715, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.r
+      value: 0.91194963
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834866948652704715, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.a
+      value: 0.58431375
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834866948652704715, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.m_ColorSpace
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3530079731451470321, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_PreviewTimeScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3530079731451470321, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime0
+      value: 40992
+      objectReference: {fileID: 0}
+    - target: {fileID: 3530079731451470321, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3530079731451470321, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.g
+      value: 0.06424129
+      objectReference: {fileID: 0}
+    - target: {fileID: 3530079731451470321, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3530079731451470321, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.a
+      value: 0.6666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 3530079731451470321, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Parameters.colorGradient.m_ColorSpace
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4471347441549709321, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_Name
+      value: Arrow Projectile Red
+      objectReference: {fileID: 0}
+    - target: {fileID: 6512570496408147120, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.145
+      objectReference: {fileID: 0}
+    - target: {fileID: 7711644311459497652, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.185
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8355229678356179111, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: speed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8355229678356179111, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: hitEffect
+      value: 
+      objectReference: {fileID: 3423115690887745644, guid: 0264cb6795d70a947a086314bfabc866, type: 3}
+    - target: {fileID: 8811996384186286099, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: speed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8811996384186286099, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: hitEffect
+      value: 
+      objectReference: {fileID: 3423115690887745644, guid: 0264cb6795d70a947a086314bfabc866, type: 3}
+    - target: {fileID: 8811996384186286099, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: destroyOnHit.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}

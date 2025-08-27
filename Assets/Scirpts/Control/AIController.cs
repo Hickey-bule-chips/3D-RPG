@@ -1,8 +1,12 @@
+using GameDevTV.Utils;
+using RPG.Attributes;
 using RPG.Combat;
 using RPG.Core;
-using System;
-using UnityEngine;
 using RPG.Movement;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 namespace RPG.Control
 {
@@ -13,7 +17,7 @@ namespace RPG.Control
         [SerializeField] PatrolPath patrolPath; //巡逻路径
         [SerializeField] float waypointTolerance = 1f; //巡航点容差
         [SerializeField] float waypointDwellTime = 3f;
-        [Range(0, 1)]
+        [Range(0,1)]
         [SerializeField] float patrolSpeedFraction = 0.2f; //巡逻速度分数
 
         Fighter fighter;
@@ -22,18 +26,28 @@ namespace RPG.Control
         GameObject player;
 
         //守卫位置
-        Vector3 guardPosition;
+        LazyValue<Vector3> guardPosition;
         float timeSinceLastSawPlayer = Mathf.Infinity;
         float timeSinceArrivedAtWaypoint = Mathf.Infinity;
         int currentWaypointIndex = 0; //当前巡航点下标
-        private void Start()
+
+        private void Awake()
         {
             fighter = GetComponent<Fighter>();
             health = GetComponent<Health>();
             mover = GetComponent<Mover>();
             player = GameObject.FindWithTag("Player");
+            guardPosition = new LazyValue<Vector3>(GetGuardPosition);
+        }
 
-            guardPosition = transform.position;
+        private Vector3 GetGuardPosition()
+        {
+            return transform.position;
+        }
+
+        private void Start()
+        {
+            guardPosition.ForceInit();
         }
         private void Update()
         {
@@ -48,7 +62,7 @@ namespace RPG.Control
             }
             else
             {
-               PatrolBehaviour();
+                PatrolBehaviour();
             }
 
             UpdateTimers();
@@ -65,7 +79,7 @@ namespace RPG.Control
         /// </summary>
         private void PatrolBehaviour()
         {
-            Vector3 nextPosition = guardPosition;
+            Vector3 nextPosition = guardPosition.value;
             if (patrolPath != null)
             {
                 if (AtWaypoint()) //如果在waypoint上
@@ -79,15 +93,15 @@ namespace RPG.Control
             if (timeSinceArrivedAtWaypoint > waypointDwellTime)
             {
                 //就可以移动到下一个航点
-                mover.StartMoveAction(nextPosition, patrolSpeedFraction);
+                mover.StartMoveAction(nextPosition,patrolSpeedFraction);
             }
-
+            
         }
 
         private bool AtWaypoint()
         {
             //获取当前waypoint为我们提供waypoint的距离，测试到waypoint的距离是否小于这里的航点容差
-            float distanceToWaypoint = Vector3.Distance(transform.position, GetCurrentWaypoint());
+            float distanceToWaypoint = Vector3.Distance(transform.position,GetCurrentWaypoint());
             return distanceToWaypoint < waypointTolerance;
         }
 

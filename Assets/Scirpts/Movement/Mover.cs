@@ -6,10 +6,11 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using RPG.Attributes;
 
 namespace RPG.Movement
 {
-    public class Mover : MonoBehaviour,IAction,ISaveable
+    public class Mover : MonoBehaviour, IAction, ISaveable
     {
         //序列化 transform target 变量
         [SerializeField] Transform target;
@@ -18,7 +19,7 @@ namespace RPG.Movement
         NavMeshAgent navMeshAgent;
         Health health;
 
-        private void Start()
+        private void Awake()
         {
             navMeshAgent = GetComponent<NavMeshAgent>();
             health = GetComponent<Health>();
@@ -32,13 +33,13 @@ namespace RPG.Movement
             UpdateAnimator();
         }
 
-        public void StartMoveAction(Vector3 destination,float speedFraction)
+        public void StartMoveAction(Vector3 destination, float speedFraction)
         {
             GetComponent<ActionScheduler>().StartAction(this);
-            MoveTo(destination,speedFraction);
+            MoveTo(destination, speedFraction);
         }
 
-        public void MoveTo(Vector3 destination,float speedFraction)
+        public void MoveTo(Vector3 destination, float speedFraction)
         {
             navMeshAgent.destination = destination;
             navMeshAgent.speed = maxSpeed * Mathf.Clamp01(speedFraction); //移动速度发生改变
@@ -88,7 +89,7 @@ namespace RPG.Movement
             //data.rotation = new SerializableVector3(transform.eulerAngles);
 
             //得到一个具有该位置的序列化vector3
-            return new SerializableVector3(transform.position); 
+            return new SerializableVector3(transform.position);
             //return data;
         }
         /// <summary>
@@ -102,7 +103,7 @@ namespace RPG.Movement
             //MoverSaveData data=(MoverSaveData)state;
 
             SerializableVector3 position = (SerializableVector3)state;
-            GetComponent<NavMeshAgent>().enabled = false;
+            navMeshAgent.enabled = false;
 
             //transform.position = data.position.ToVector();
             //transform.eulerAngles=data.rotation.ToVector();
@@ -112,7 +113,7 @@ namespace RPG.Movement
             //transform.position = ((SerializableVector3)data["position"]).ToVector();
             //transform.eulerAngles = ((SerializableVector3)data["rotation"]).ToVector();
 
-            GetComponent<NavMeshAgent>().enabled = true;
+            navMeshAgent.enabled = true;
             GetComponent<ActionScheduler>().CancelCurrentAction();
         }
     }
