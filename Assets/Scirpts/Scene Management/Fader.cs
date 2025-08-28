@@ -8,32 +8,43 @@ namespace RPG.SceneManagement
     public class Fader : MonoBehaviour
     {
         CanvasGroup canvasGroup;
+        Coroutine currentActiveFade = null;
         private void Awake()
         {
             canvasGroup = GetComponent<CanvasGroup>();
         }
-       
+
         public void FadeOutImmediate()
         {
-            canvasGroup.alpha=1f;
+            canvasGroup.alpha = 1f;
         }
-        public IEnumerator FadeOut(float time)
+        public Coroutine FadeOut(float time)
         {
-            //alpha 不是1
-            while (canvasGroup.alpha < 1)
+            return Fade(1, time);
+        }
+
+        public Coroutine FadeIn(float time)
+        {
+            return Fade(0, time);
+        }
+
+        public Coroutine Fade(float target, float time)
+        {
+            //取消运行的协程
+            if (currentActiveFade != null)
             {
-                //将alpha移向1
-                canvasGroup.alpha += Time.deltaTime / time;
-                yield return null;
+                StopCoroutine(currentActiveFade);
             }
+            //运行淡出协程
+            currentActiveFade = StartCoroutine(FadeRoutine(target, time));
+            return currentActiveFade;
+
         }
-        public IEnumerator FadeIn(float time)
+        private IEnumerator FadeRoutine(float target, float time)
         {
-            //alpha 不是1
-            while (canvasGroup.alpha > 0)
+            while (!Mathf.Approximately(canvasGroup.alpha, target))
             {
-                //将alpha移向1
-                canvasGroup.alpha -= Time.deltaTime / time;
+                canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, target, Time.deltaTime / time);
                 yield return null;
             }
         }

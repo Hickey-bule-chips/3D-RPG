@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.AI;
 using UnityEngine.UIElements;
 using RPG.Saving;
+using RPG.Control;
 
 namespace RPG.SceneManagement
 {
@@ -24,7 +25,7 @@ namespace RPG.SceneManagement
         [SerializeField] float fadeWaitTime = 0.5f;
         private void OnTriggerEnter(Collider other)
         {
-            if (other.tag=="Player") //如果触碰触发器的是玩家
+            if (other.tag == "Player") //如果触碰触发器的是玩家
             {
                 StartCoroutine(Transition());
             }
@@ -46,6 +47,11 @@ namespace RPG.SceneManagement
             Fader fader = FindObjectOfType<Fader>();
             SavingWrapper wrapper = FindObjectOfType<SavingWrapper>();
 
+            //出发传送门后立刻移除playercontroller组件
+            PlayerController playerController = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
+            playerController.enabled = false;
+
+
             yield return fader.FadeOut(fadeOutTime);
 
             //保存当前关卡
@@ -53,6 +59,9 @@ namespace RPG.SceneManagement
 
             //异步加载到想要去的场景 
             yield return SceneManager.LoadSceneAsync(sceneToLoad);
+            //移除移除playercontroller组件
+            PlayerController newPlayerController = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
+            newPlayerController.enabled = false;
 
             //加载当前关卡
             wrapper.Load();
@@ -63,8 +72,10 @@ namespace RPG.SceneManagement
             wrapper.Save();
 
             yield return new WaitForSeconds(fadeWaitTime);
-            yield return fader.FadeIn(fadeInTime);
+            fader.FadeIn(fadeInTime);
 
+            //恢复playercontroller组件
+            newPlayerController.enabled = true;
             Destroy(gameObject);
         }
 

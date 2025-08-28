@@ -116,6 +116,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.185
       objectReference: {fileID: 0}
+    - target: {fileID: 7820914427652428146, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 3ab4b9bb431abca44a50195dd6f36e6b, type: 3}
     - target: {fileID: 8013726959362413273, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -176,8 +180,21 @@ PrefabInstance:
       propertyPath: destroyOnHit.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8811996384186286099, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: onHit.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8811996384186286099, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+      propertyPath: onHit.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3117658786316747749}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+--- !u!82 &3117658786316747749 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 7820914427652428146, guid: 2172fe07f0955e74ba4094cbc9e9d99b, type: 3}
+  m_PrefabInstance: {fileID: 5173895011870855831}
+  m_PrefabAsset: {fileID: 0}

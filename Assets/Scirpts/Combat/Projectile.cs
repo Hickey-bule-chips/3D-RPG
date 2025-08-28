@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 namespace RPG.Combat
 {
     public class Projectile : MonoBehaviour
@@ -14,6 +15,7 @@ namespace RPG.Combat
         [SerializeField] float maxLifeTime = 10f;
         [SerializeField] GameObject[] destroyOnHit = null;
         [SerializeField] float lifeAfterImpact = 2f;
+        [SerializeField] UnityEvent onHit;
         Health target = null;
         GameObject instigator = null;
         float damage = 0;
@@ -59,6 +61,8 @@ namespace RPG.Combat
             target.TakeDamage(instigator, damage);
             Destroy(gameObject);
             speed = 0;
+
+            onHit.Invoke();
 
             //实例化火球命中效果
             if (hitEffect != null)
