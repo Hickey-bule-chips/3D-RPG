@@ -154,6 +154,34 @@ PrefabInstance:
       propertyPath: healthPoints
       value: 40
       objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: -3271166533440657403}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: Aggrevate
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: RPG.Control.AIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1900357487992934660, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
       propertyPath: uniqueIdentifier
       value: 13bfd19b-ec2e-4606-894c-90ade4433adb
@@ -319,10 +347,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chaseDistance: 5
   suspicionTime: 3
+  aggroTime: 5
   patrolPath: {fileID: 0}
   waypointTolerance: 1
   waypointDwellTime: 3
   patrolSpeedFraction: 0.2
+  shoutDistance: 10
 --- !u!4 &4773019032989546008 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3556046333096618641, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}

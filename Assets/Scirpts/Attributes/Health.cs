@@ -56,7 +56,7 @@ namespace RPG.Attributes
 
         public void TakeDamage(GameObject instigator, float damage)
         {
-            print(gameObject.name + "受到的伤害: " + damage);
+            //print(gameObject.name + "受到的伤害: " + damage);
             healthPoints.value = Mathf.Max(healthPoints.value - damage, 0);
 
             //当生命值等于0时
@@ -70,6 +70,16 @@ namespace RPG.Attributes
             {
                 takeDamage.Invoke(damage);
             }
+        }
+
+        /// <summary>
+        /// 恢复血量
+        /// </summary>
+        /// <param name="healthToRestore"></param>
+        /// <exception cref="NotImplementedException"></exception>
+        public void Heal(float healthToRestore)
+        {
+            healthPoints.value = Mathf.Min(healthPoints.value + healthToRestore, GetMaxHealthPoints());
         }
 
         public float GetHealthPoints()
@@ -134,6 +144,7 @@ namespace RPG.Attributes
                 Die();
             }
         }
+
     }
 
 }

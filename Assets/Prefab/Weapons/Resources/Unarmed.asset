@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unarmed
   m_EditorClassIdentifier: 
   animatorOverride: {fileID: 0}
-  equippedPrefab: {fileID: 0}
+  equippedPrefab: {fileID: -5167932826492136454, guid: 60b34b8fe3d7b4e449377378088df27f, type: 3}
   weaponDamage: 0
   PercentageBonus: 0
   weaponRange: 2

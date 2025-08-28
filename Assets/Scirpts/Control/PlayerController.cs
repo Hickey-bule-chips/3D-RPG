@@ -26,7 +26,8 @@ namespace RPG.Control
 
         [SerializeField] CursorMapping[] cursorMappings = null;
         [SerializeField] float maxNavMeshProjectionDistance = 1f; //最大网格投射距离
-        [SerializeField] float maxNavPathLength = 30f;
+        [SerializeField] float raycastRadius = 1f;
+       
         private void Awake()
         {
             health = GetComponent<Health>();
@@ -78,7 +79,7 @@ namespace RPG.Control
         RaycastHit[] RaycastAllSorte()
         {
             //获取所有的hit
-            RaycastHit[] hits = Physics.RaycastAll(GetMouseRay());
+            RaycastHit[] hits = Physics.SphereCastAll(GetMouseRay(),raycastRadius);
             //构建distance 数组
             float[] distances = new float[hits.Length];
             //通过distance排序
@@ -102,6 +103,8 @@ namespace RPG.Control
             //如果hasHit是true的 那么改变navmeshagent的destination到重铸更新的raycast点
             if (hasHit)
             {
+                if(!GetComponent<Mover>().CanMoveTo(target)) return false;
+
                 if (Input.GetMouseButton(0))
                 {
                     GetComponent<Mover>().StartMoveAction(target, 1f);
@@ -128,26 +131,7 @@ namespace RPG.Control
             //如果找到返回true
             target = navMeshHit.position;
 
-            NavMeshPath path = new NavMeshPath();
-            bool hasPath = NavMesh.CalculatePath(transform.position, target, NavMesh.AllAreas, path);
-            if (!hasPath) return false;
-            if (path.status != NavMeshPathStatus.PathComplete) return false; //如果不能创造一条路径就不能移动到这个位置
-            //获取路径长度
-            if (GetPathLength(path) > maxNavPathLength) return false;
-
             return true;
-        }
-
-        private float GetPathLength(NavMeshPath path)
-        {
-            float total = 0;
-            if (path.corners.Length < 2) return total;
-            for (int i = 0; i < path.corners.Length - 1; i++)
-            {
-                total += Vector3.Distance(path.corners[i], path.corners[i + 1]);
-            }
-           // print(total);
-            return total;
         }
 
         /// <summary>

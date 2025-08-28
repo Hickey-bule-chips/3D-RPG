@@ -12,6 +12,34 @@ PrefabInstance:
       propertyPath: health
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: -7354496879732175657}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: Aggrevate
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: RPG.Control.AIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: -77432533957982386, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
+      propertyPath: takeDamage.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3556046333096618641, guid: a5c8c5f1a8002684ead97ab37de5af68, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -14,11 +14,13 @@ namespace RPG.Control
     {
         [SerializeField] float chaseDistance = 5f; //敌人开始追逐玩家的距离
         [SerializeField] float suspicionTime = 3f; //敌人追逐失败后的怀疑时间
+        [SerializeField] float aggroTime = 5f; //敌人被攻击后愤怒冷静时间
         [SerializeField] PatrolPath patrolPath; //巡逻路径
         [SerializeField] float waypointTolerance = 1f; //巡航点容差
         [SerializeField] float waypointDwellTime = 3f;
         [Range(0,1)]
         [SerializeField] float patrolSpeedFraction = 0.2f; //巡逻速度分数
+        [SerializeField] float shoutDistance = 6f;
 
         Fighter fighter;
         Health health;
@@ -29,6 +31,7 @@ namespace RPG.Control
         LazyValue<Vector3> guardPosition;
         float timeSinceLastSawPlayer = Mathf.Infinity;
         float timeSinceArrivedAtWaypoint = Mathf.Infinity;
+        float timeSinceAggrevated = Mathf.Infinity;
         int currentWaypointIndex = 0; //当前巡航点下标
 
         private void Awake()
@@ -52,7 +55,8 @@ namespace RPG.Control
         private void Update()
         {
             if (health.IsDead()) return;
-            if (InAttackRangeOfPlayer() && fighter.CanAttack(player))
+
+            if (IsAggrevated() && fighter.CanAttack(player))
             {
                 AttackBehaviour();
             }
@@ -68,10 +72,17 @@ namespace RPG.Control
             UpdateTimers();
         }
 
+        public void Aggrevate()
+        {
+            //设置时间
+            timeSinceAggrevated = 0;
+        }
+
         private void UpdateTimers()
         {
             timeSinceLastSawPlayer += Time.deltaTime;
             timeSinceArrivedAtWaypoint += Time.deltaTime;
+            timeSinceAggrevated += Time.deltaTime;
         }
 
         /// <summary>
@@ -132,17 +143,35 @@ namespace RPG.Control
         {
             timeSinceLastSawPlayer = 0;
             fighter.Attack(player);
+
+            AggrevateNearbyEnemies();
+        }
+
+        private void AggrevateNearbyEnemies()
+        {
+            RaycastHit[] hits = Physics.SphereCastAll(transform.position, shoutDistance, Vector3.up, 0);
+            //循环遍历所有的hits
+            //找到所有的敌人组件
+            //让这些敌人产生愤怒
+            foreach (RaycastHit hit in hits)
+            {
+                AIController ai = hit.collider.GetComponent<AIController>();
+                if (ai == null) continue;
+
+                ai.Aggrevate();
+            }
         }
 
         /// <summary>
         /// 测量与玩家之间的距离
         /// </summary>
         /// <param name="player"></param>
-        private bool InAttackRangeOfPlayer()
+        private bool IsAggrevated()
         {
 
             float distanceToPlayer = Vector3.Distance(player.transform.position, transform.position);
-            return distanceToPlayer < chaseDistance;
+            //检查 aggravated
+            return distanceToPlayer < chaseDistance || timeSinceAggrevated < aggroTime;
         }
 
         private void OnDrawGizmosSelected()
